@@ -1,6 +1,7 @@
 const PREFIX = 'linknest.v1.';
 const USERS_KEY = `${PREFIX}users`;
 const ACTIVE_KEY = `${PREFIX}activeUser`;
+const MOCK_LOGIN_EMAIL = 'student@gmail.com';
 const STARTER_LINKS = [
   { id: 'portal', title: '中央 Portal', url: 'https://portal.ncu.edu.tw/login', description: '校園入口與個人服務', icon: 'P', tone: 'blue' },
   { id: 'eeclass', title: '中央 eeClass', url: 'https://ncueeclass.ncu.edu.tw/', description: '課程與線上學習', icon: 'e', tone: 'mint' }
@@ -14,10 +15,18 @@ function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 function userKey(uid) { return `${PREFIX}data.${uid}`; }
 
 export const mockAuth = {
-  currentUser() { return read(ACTIVE_KEY, null); },
+  currentUser() {
+    const user = read(ACTIVE_KEY, null);
+    if (user && (user.email || '').toLowerCase() !== MOCK_LOGIN_EMAIL) {
+      localStorage.removeItem(ACTIVE_KEY);
+      return null;
+    }
+    return user;
+  },
   signIn({ email, displayName }) {
     const normalized = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) throw new Error('請輸入有效的 Google 帳號電子郵件');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) throw new Error('請輸入有效的電子郵件格式');
+    if (normalized !== MOCK_LOGIN_EMAIL) throw new Error('此展示版僅允許使用預設測試帳號 student@gmail.com 登入');
     const users = read(USERS_KEY, {});
     const uid = users[normalized]?.uid || `mock_${btoa(unescape(encodeURIComponent(normalized))).replace(/[^a-z0-9]/gi, '').slice(0, 24)}`;
     const user = { uid, email: normalized, displayName: displayName?.trim() || normalized.split('@')[0], photoURL: '' };
