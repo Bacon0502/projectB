@@ -60,6 +60,7 @@
 3. **實體裝置未測。** 320px viewport 模擬不能取代 iOS Safari／Android Chrome 實機測試。完整鍵盤焦點、螢幕閱讀器及手機 OAuth 流程尚未驗證。
 4. **前端缺項已補。** 手動網址排序、分類排序、保管庫密碼複製已加入展示版，需依檢核表操作驗收；雲端帳號刪除仍待 Firebase 整合。
 5. **CSV 保存與測試資料。** S016 只證明同瀏覽器 localStorage；測試帳密均須維持虛構值。復原碼不得放入公開 repo、截圖或報告。
+6. **Firebase 串接受阻。** 目前工作環境有 Node.js 24，但找不到 npm/npx，無法依 Firebase 專案指引檢查登入狀態、資料庫版本與 Web App 設定；Auth、Firestore、Rules 及跨裝置同步尚未修改或部署。
 
 ## 展示判定
 
